@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Borrow & Return — Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+      <div class="logo-text">
+        LibraryMS
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="index.html">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="books.html">
+            <i class="fa-solid fa-book"></i> Books
+          </a>
+        </li>
+        <li>
+          <a href="students.html">
+            <i class="fa-solid fa-user-graduate"></i> Students
+          </a>
+        </li>
+        <li>
+          <a href="borrow.html" class="active">
+            <i class="fa-solid fa-right-left"></i> Borrow & Return
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="footer-name">Muhammad Umar</span>
+      <span>CS Student — Gomal University</span>
+    </div>
+
+  </aside>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <i class="fa-solid fa-right-left"></i>
+          <span> Borrow & Return</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <div class="topbar-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h2>Borrow & Return</h2>
+        <p>Issue books to students and manage return records.</p>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert alert-success" id="borrowAlert">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="borrowAlertMsg">Action completed successfully.</span>
+      </div>
+
+      <!-- Borrow Form + Return Form side by side -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+
+        <!-- Borrow Book Form -->
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-hand-holding-heart"></i> Issue / Borrow Book</h3>
+          </div>
+          <div class="card-body">
+
+            <div class="form-grid">
+
+              <div class="form-group full">
+                <label for="borrowStudent">Select Student</label>
+                <select id="borrowStudent">
+                  <option value="">-- Select Student --</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="borrowBook">Select Book</label>
+                <select id="borrowBook">
+                  <option value="">-- Select Book --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="borrowDate">Borrow Date</label>
+                <input type="date" id="borrowDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="returnDate">Return Date</label>
+                <input type="date" id="returnDate" />
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" onclick="borrowBook()">
+                <i class="fa-solid fa-hand-holding-heart"></i> Issue Book
+              </button>
+              <button class="btn btn-outline" onclick="clearBorrowForm()">
+                <i class="fa-solid fa-rotate-left"></i> Clear
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Return Book Form -->
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-rotate-left"></i> Return Book</h3>
+          </div>
+          <div class="card-body">
+
+            <div class="form-grid">
+
+              <div class="form-group full">
+                <label for="returnStudent">Select Student</label>
+                <select id="returnStudent" onchange="loadStudentBorrows()">
+                  <option value="">-- Select Student --</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="returnRecord">Select Borrow Record</label>
+                <select id="returnRecord">
+                  <option value="">-- Select Record --</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="actualReturnDate">Actual Return Date</label>
+                <input type="date" id="actualReturnDate" />
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-warning" onclick="returnBook()">
+                <i class="fa-solid fa-rotate-left"></i> Return Book
+              </button>
+              <button class="btn btn-outline" onclick="clearReturnForm()">
+                <i class="fa-solid fa-rotate-left"></i> Clear
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Borrow Records Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-table-list"></i> All Borrow Records</h3>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+
+            <!-- Filter by status -->
+            <select id="filterStatus" onchange="filterBorrows()" style="
+              padding: 7px 12px;
+              border: 1.5px solid var(--border);
+              border-radius: 6px;
+              font-size: 13px;
+              color: var(--text-dark);
+              outline: none;
+              background: #fff;
+            ">
+              <option value="all">All Records</option>
+              <option value="borrowed">Borrowed</option>
+              <option value="returned">Returned</option>
+              <option value="overdue">Overdue</option>
+            </select>
+
+            <div class="search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="borrowSearch"
+                placeholder="Search records..."
+                oninput="searchBorrows()"
+              />
+            </div>
+
+          </div>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Borrow ID</th>
+                  <th>Student</th>
+                  <th>Book</th>
+                  <th>Borrow Date</th>
+                  <th>Due Date</th>
+                  <th>Return Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="borrowsTable">
+                <tr>
+                  <td colspan="9" class="table-empty">
+                    <i class="fa-solid fa-right-left"></i>
+                    No borrow records yet. Issue a book above.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end content -->
+
+  </div>
+  <!-- end main -->
+
+</div>
+<!-- end layout -->
+
+<script src="script.js"></script>
+</body>
+</html>

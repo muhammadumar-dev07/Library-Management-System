@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students — Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+      <div class="logo-text">
+        LibraryMS
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="index.html">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="books.html">
+            <i class="fa-solid fa-book"></i> Books
+          </a>
+        </li>
+        <li>
+          <a href="students.html" class="active">
+            <i class="fa-solid fa-user-graduate"></i> Students
+          </a>
+        </li>
+        <li>
+          <a href="borrow.html">
+            <i class="fa-solid fa-right-left"></i> Borrow & Return
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="footer-name">Muhammad Umar</span>
+      <span>CS Student — Gomal University</span>
+    </div>
+
+  </aside>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span> Student Management</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <div class="topbar-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h2>Student Management</h2>
+        <p>Register, search and manage all library members.</p>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert alert-success" id="studentAlert">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="studentAlertMsg">Student saved successfully.</span>
+      </div>
+
+      <!-- Add Student Form -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-user-plus"></i> Register New Student</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-grid cols-3">
+
+            <div class="form-group">
+              <label for="studentId">Student ID</label>
+              <input
+                type="text"
+                id="studentId"
+                placeholder="e.g. ST001"
+                maxlength="10"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="studentName">Full Name</label>
+              <input
+                type="text"
+                id="studentName"
+                placeholder="e.g. Ahmad Khan"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="studentDepartment">Department</label>
+              <select id="studentDepartment">
+                <option value="">-- Select Department --</option>
+                <option>Computer Science</option>
+                <option>Software Engineering</option>
+                <option>Information Technology</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>English</option>
+                <option>Economics</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="studentSemester">Semester</label>
+              <select id="studentSemester">
+                <option value="">-- Select Semester --</option>
+                <option>1st</option>
+                <option>2nd</option>
+                <option>3rd</option>
+                <option>4th</option>
+                <option>5th</option>
+                <option>6th</option>
+                <option>7th</option>
+                <option>8th</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="studentContact">Contact Number</label>
+              <input
+                type="text"
+                id="studentContact"
+                placeholder="e.g. 0312-3456789"
+                maxlength="15"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="studentEmail">Email Address</label>
+              <input
+                type="email"
+                id="studentEmail"
+                placeholder="e.g. ahmad@gmail.com"
+              />
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveStudent()">
+              <i class="fa-solid fa-floppy-disk"></i> Save Student
+            </button>
+            <button class="btn btn-outline" onclick="clearStudentForm()">
+              <i class="fa-solid fa-rotate-left"></i> Clear
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Student List -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-users"></i> Student List</h3>
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="Search students..."
+              oninput="searchStudents()"
+            />
+          </div>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Department</th>
+                  <th>Semester</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                  <th>Books Borrowed</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable">
+                <tr>
+                  <td colspan="9" class="table-empty">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    No students registered yet. Add your first student above.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end content -->
+
+  </div>
+  <!-- end main -->
+
+</div>
+<!-- end layout -->
+
+<script src="script.js"></script>
+</body>
+</html>

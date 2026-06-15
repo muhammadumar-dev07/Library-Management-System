@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Books — Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+      <div class="logo-text">
+        LibraryMS
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="index.html">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="books.html" class="active">
+            <i class="fa-solid fa-book"></i> Books
+          </a>
+        </li>
+        <li>
+          <a href="students.html">
+            <i class="fa-solid fa-user-graduate"></i> Students
+          </a>
+        </li>
+        <li>
+          <a href="borrow.html">
+            <i class="fa-solid fa-right-left"></i> Borrow & Return
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="footer-name">Muhammad Umar</span>
+      <span>CS Student — Gomal University</span>
+    </div>
+
+  </aside>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <i class="fa-solid fa-book"></i>
+          <span> Book Management</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <div class="topbar-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h2>Book Management</h2>
+        <p>Add, search and manage all books in the library.</p>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert alert-success" id="bookAlert">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="bookAlertMsg">Book saved successfully.</span>
+      </div>
+
+      <!-- Add Book Form -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-plus"></i> Add New Book</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-grid cols-3">
+
+            <div class="form-group">
+              <label for="bookId">Book ID</label>
+              <input
+                type="text"
+                id="bookId"
+                placeholder="e.g. BK001"
+                maxlength="10"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bookTitle">Book Title</label>
+              <input
+                type="text"
+                id="bookTitle"
+                placeholder="e.g. Introduction to Programming"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bookAuthor">Author</label>
+              <input
+                type="text"
+                id="bookAuthor"
+                placeholder="e.g. Dennis Ritchie"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bookCategory">Category</label>
+              <select id="bookCategory">
+                <option value="">-- Select Category --</option>
+                <option>Computer Science</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>Islamic Studies</option>
+                <option>English Literature</option>
+                <option>History</option>
+                <option>Economics</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bookQuantity">Quantity</label>
+              <input
+                type="number"
+                id="bookQuantity"
+                placeholder="e.g. 5"
+                min="1"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bookShelf">Shelf / Location</label>
+              <input
+                type="text"
+                id="bookShelf"
+                placeholder="e.g. A-01"
+              />
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveBook()">
+              <i class="fa-solid fa-floppy-disk"></i> Save Book
+            </button>
+            <button class="btn btn-outline" onclick="clearBookForm()">
+              <i class="fa-solid fa-rotate-left"></i> Clear
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Book List -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-list"></i> Book List</h3>
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="bookSearch"
+              placeholder="Search books..."
+              oninput="searchBooks()"
+            />
+          </div>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Book ID</th>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Shelf</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="booksTable">
+                <tr>
+                  <td colspan="9" class="table-empty">
+                    <i class="fa-solid fa-book-open"></i>
+                    No books added yet. Add your first book above.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end content -->
+
+  </div>
+  <!-- end main -->
+
+</div>
+<!-- end layout -->
+
+<script src="script.js"></script>
+</body>
+</html>

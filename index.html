@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+      <div class="logo-text">
+        LibraryMS
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a href="index.html" class="active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="books.html">
+            <i class="fa-solid fa-book"></i> Books
+          </a>
+        </li>
+        <li>
+          <a href="students.html">
+            <i class="fa-solid fa-user-graduate"></i> Students
+          </a>
+        </li>
+        <li>
+          <a href="borrow.html">
+            <i class="fa-solid fa-right-left"></i> Borrow & Return
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="footer-name">Muhammad Umar</span>
+      <span>CS Student — Gomal University</span>
+    </div>
+
+  </aside>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <i class="fa-solid fa-gauge"></i>
+          <span> Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <div class="topbar-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h2>Welcome back, Umar 👋</h2>
+        <p>Here is what is happening in your library today.</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-book"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalBooks">0</h3>
+            <p>Total Books</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalStudents">0</h3>
+            <p>Total Students</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i class="fa-solid fa-right-left"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalBorrowed">0</h3>
+            <p>Borrowed Books</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalOverdue">0</h3>
+            <p>Overdue Returns</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Links + Recent Activity -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+        <!-- Quick Links -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+          </div>
+          <div class="card-body">
+            <div class="quick-links">
+              <a href="books.html" class="quick-link-card">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Book</span>
+              </a>
+              <a href="students.html" class="quick-link-card">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Add Student</span>
+              </a>
+              <a href="borrow.html" class="quick-link-card">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>Borrow Book</span>
+              </a>
+              <a href="borrow.html" class="quick-link-card">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Return Book</span>
+              </a>
+              <a href="books.html" class="quick-link-card">
+                <i class="fa-solid fa-list"></i>
+                <span>All Books</span>
+              </a>
+              <a href="students.html" class="quick-link-card">
+                <i class="fa-solid fa-users"></i>
+                <span>All Students</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h3>
+          </div>
+          <div class="card-body">
+            <div class="activity-list" id="activityList">
+              <div class="table-empty">
+                <i class="fa-solid fa-inbox"></i>
+                No recent activity yet.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recent Borrows Table -->
+      <div class="card" style="margin-top: 24px;">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-right-left"></i> Recent Borrow Records</h3>
+          <a href="borrow.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student</th>
+                  <th>Book</th>
+                  <th>Borrow Date</th>
+                  <th>Return Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentBorrowsTable">
+                <tr>
+                  <td colspan="6" class="table-empty">
+                    <i class="fa-solid fa-inbox"></i>
+                    No borrow records yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end content -->
+
+  </div>
+  <!-- end main -->
+
+</div>
+<!-- end layout -->
+
+<script src="script.js"></script>
+</body>
+</html>
